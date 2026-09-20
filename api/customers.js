@@ -69,6 +69,7 @@ module.exports = async (req, res) => {
       // 메시지 필드에서 상세 정보 파싱
       const parsedList = rows.map((r, index) => {
         const msg = r.message || '';
+        const consultMatch = msg.match(/\[상담분야\]\s*([^\n]+)/);
         const birthMatch = msg.match(/\[생년월일\]\s*([^\n]+)/);
         const typeMatch = msg.match(/\[희망평형\]\s*([^\n]+)/);
         const purposeMatch = msg.match(/\[분양목적\]\s*([^\n]+)/);
@@ -81,6 +82,7 @@ module.exports = async (req, res) => {
           name: r.name,
           phone: r.phone,
           birth: birthMatch ? birthMatch[1].trim() : '-',
+          consultType: consultMatch ? consultMatch[1].trim() : (r.property_title && r.property_title.includes('(') ? r.property_title.replace(/^.*\((.*)\).*$/, '$1') : '청약 케어'),
           housingType: typeMatch ? typeMatch[1].trim() : '전용 84㎡',
           purpose: purposeMatch ? purposeMatch[1].trim() : '실거주',
           region: regionMatch ? regionMatch[1].trim() : '울산 남구',
@@ -93,7 +95,7 @@ module.exports = async (req, res) => {
       // CSV 다운로드 요청인 경우
       if (req.query.export === 'csv') {
         let csvContent = '\uFEFF'; // Excel 한글 깨짐 방지 UTF-8 BOM
-        csvContent += '번호,성함,연락처,생년월일,희망평형,목적,거주지역,상담메모,등록일시\n';
+        csvContent += '번호,성함,연락처,생년월일,상담분야,희망평형,목적,거주지역,상담메모,등록일시\n';
 
         parsedList.forEach(item => {
           const escapeCsv = val => `"${String(val || '').replace(/"/g, '""')}"`;
@@ -103,6 +105,7 @@ module.exports = async (req, res) => {
             escapeCsv(item.name),
             escapeCsv(item.phone),
             escapeCsv(item.birth),
+            escapeCsv(item.consultType),
             escapeCsv(item.housingType),
             escapeCsv(item.purpose),
             escapeCsv(item.region),

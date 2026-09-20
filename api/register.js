@@ -32,7 +32,7 @@ module.exports = async (req, res) => {
       body = {};
     }
 
-    const { userName, userPhone, userBirth, housingType, purpose, userRegion, userMessage } = body;
+    const { userName, userPhone, userBirth, consultType, housingType, purpose, userRegion, userMessage } = body;
 
     if (!userName || !userName.trim()) {
       return res.status(400).json({ error: '성함을 입력해주세요.' });
@@ -47,13 +47,14 @@ module.exports = async (req, res) => {
     const cleanName = userName.trim();
     const cleanPhone = userPhone.trim();
     const cleanBirth = userBirth.trim();
+    const cleanConsultType = (consultType || '문수로 비스타 청약 케어').trim();
     const cleanHousingType = housingType || '전용 84㎡';
     const cleanPurpose = purpose || '실거주 목적';
     const cleanRegion = userRegion || '울산 남구';
     const cleanMemo = (userMessage || '').trim();
 
-    // Supabase public_inquiries 규격에 맞춘 상세 포맷팅
-    const formattedMessage = `[생년월일] ${cleanBirth}\n[희망평형] ${cleanHousingType}\n[분양목적] ${cleanPurpose}\n[거주지역] ${cleanRegion}\n[상담메모] ${cleanMemo || '없음'}`;
+    // Supabase public_inquiries 규격에 맞춘 상세 포맷팅 (상담분야 포함)
+    const formattedMessage = `[상담분야] ${cleanConsultType}\n[생년월일] ${cleanBirth}\n[희망평형] ${cleanHousingType}\n[분양목적] ${cleanPurpose}\n[거주지역] ${cleanRegion}\n[상담메모] ${cleanMemo || '없음'}`;
 
     const supabaseUrl = process.env.SUPABASE_URL || 'https://lalmyznpdqzjshewndyp.supabase.co';
     const supabaseKey = process.env.SUPABASE_KEY;
@@ -71,7 +72,7 @@ module.exports = async (req, res) => {
         name: cleanName,
         phone: cleanPhone,
         inquiry_type: 'vista_thepark',
-        property_title: '문수로 비스타 더파크 (MGM 계약축하금 대상)',
+        property_title: `문수로 비스타 (${cleanConsultType})`,
         message: formattedMessage,
         status: 'pending'
       })
@@ -86,7 +87,7 @@ module.exports = async (req, res) => {
     const data = await response.json();
     return res.status(201).json({
       success: true,
-      message: '관심고객 등록이 완료되었습니다.',
+      message: '1:1 맞춤 상담 신청이 완료되었습니다.',
       id: data && data[0] ? data[0].id : null,
       created_at: data && data[0] ? data[0].created_at : new Date().toISOString()
     });

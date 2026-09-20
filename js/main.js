@@ -150,7 +150,7 @@ function initCustomerForm() {
   }
 
   const btnSubmit = form.querySelector(".btn-submit-form");
-  const originalBtnText = btnSubmit ? btnSubmit.innerHTML : "관심고객 사전등록 완료하기";
+  const originalBtnText = btnSubmit ? btnSubmit.innerHTML : "1:1 맞춤 상담 신청하기";
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -158,6 +158,7 @@ function initCustomerForm() {
     const name = document.getElementById("userName").value.trim();
     const phone = document.getElementById("userPhone").value.trim();
     const birth = document.getElementById("userBirth").value.trim();
+    const consultType = (form.elements["consultType"] && form.elements["consultType"].value) || "문수로 비스타 청약 케어";
     const housingType = form.elements["housingType"].value;
     const purpose = form.elements["purpose"].value;
     const region = document.getElementById("userRegion").value;
@@ -204,7 +205,7 @@ function initCustomerForm() {
       `;
     }
 
-    // 고객 데이터 객체 생성 (생년월일 포함)
+    // 고객 데이터 객체 생성 (생년월일 및 상담분야 포함)
     const now = new Date();
     const formattedDate = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(
       now.getDate()
@@ -216,6 +217,7 @@ function initCustomerForm() {
       name: name,
       birthDate: birth,
       phone: phone,
+      consultType: consultType,
       housingType: housingType,
       purpose: purpose,
       region: region,
@@ -234,6 +236,7 @@ function initCustomerForm() {
           userName: name,
           userPhone: phone,
           userBirth: birth,
+          consultType: consultType,
           housingType: housingType,
           purpose: purpose,
           userRegion: region,
@@ -253,7 +256,7 @@ function initCustomerForm() {
 
       // 등록완료 알림창 표시
       alert(
-        `🎉 [문수로 비스타 더파크]\n\n${name} 고객님의 관심고객 사전등록이 정상 접수되었습니다!\n\n이룬다부동산중개 장혜경 소장이 확인 후 맞춤 분양정보 및 일정을 유선으로 신속히 안내해 드리겠습니다.`
+        `🎉 [문수로 비스타 더파크 & 옥동 맞춤상담]\n\n${name} 고객님의 1:1 맞춤 상담 신청이 정상 접수되었습니다!\n\n선택하신 [${consultType}] 관련하여 이룬다부동산중개 장혜경 소장이 확인 후 유선으로 신속히 상세 안내를 도와드리겠습니다.`
       );
 
       // 성공 모달 띄우기 (상세 내역 표시)
@@ -316,12 +319,12 @@ function showSuccessModal(customer) {
 
   if (summaryBox) {
     summaryBox.innerHTML = `
-      <div><span>등록일시</span><span>${customer.createdAt}</span></div>
+      <div><span>접수일시</span><span>${customer.createdAt}</span></div>
       <div><span>성함</span><span>${customer.name} 고객님</span></div>
-      <div><span>생년월일</span><span>${customer.birthDate}</span></div>
       <div><span>연락처</span><span>${customer.phone}</span></div>
+      <div><span>상담분야</span><span style="color:#ffd666; font-weight:700;">${customer.consultType || "문수로 비스타 청약 케어"}</span></div>
       <div><span>관심평형</span><span>${customer.housingType}</span></div>
-      <div><span>관심목적</span><span>${customer.purpose}</span></div>
+      <div><span>상담목적</span><span>${customer.purpose}</span></div>
       <div><span>거주지역</span><span>${customer.region}</span></div>
     `;
   }
@@ -541,8 +544,8 @@ async function renderCustomerTable() {
   if (list.length === 0) {
     tableBody.innerHTML = `
       <tr>
-        <td colspan="9" style="text-align:center; padding: 30px; color:#888;">
-          현재 접수된 관심고객 데이터가 없습니다.
+        <td colspan="10" style="text-align:center; padding: 30px; color:#888;">
+          현재 접수된 상담 신청 데이터가 없습니다.
         </td>
       </tr>
     `;
@@ -557,6 +560,7 @@ async function renderCustomerTable() {
         <td><strong>${escapeHtml(cust.name)}</strong></td>
         <td><span style="font-family:monospace; background:#edf2f7; color:#2d3748; padding:2px 6px; border-radius:4px; font-weight:700;">${escapeHtml(cust.birth || cust.birthDate || "-")}</span></td>
         <td><a href="tel:${cust.phone}" style="color:#0d3b2e; font-weight:700; text-decoration:underline;">${cust.phone}</a></td>
+        <td><span style="background:#fef3c7; color:#92400e; padding:2px 6px; border-radius:4px; font-size:12px; font-weight:700;">${escapeHtml(cust.consultType || "청약 케어")}</span></td>
         <td>${escapeHtml(cust.housingType)}</td>
         <td>${escapeHtml(cust.purpose)}</td>
         <td>${escapeHtml(cust.region)}</td>
@@ -607,16 +611,17 @@ function exportCustomersToCsv() {
 
   const list = getCustomersFromStorage();
   if (list.length === 0) {
-    alert("내보낼 관심고객 데이터가 없습니다.");
+    alert("내보낼 상담/고객 데이터가 없습니다.");
     return;
   }
 
-  const headers = ["등록일시", "고객성함", "생년월일(6자리)", "연락처", "관심평형", "분양목적", "거주지역", "문의사항"];
+  const headers = ["등록일시", "고객성함", "생년월일(6자리)", "연락처", "상담분야", "관심평형", "상담목적", "거주지역", "문의사항"];
   const rows = list.map(item => [
     `"${item.createdAt}"`,
     `"${item.name.replace(/"/g, '""')}"`,
     `"${item.birthDate || ''}"`,
     `"${item.phone}"`,
+    `"${item.consultType || '문수로 비스타 청약 케어'}"`,
     `"${item.housingType}"`,
     `"${item.purpose}"`,
     `"${item.region}"`,
@@ -629,7 +634,7 @@ function exportCustomersToCsv() {
   const a = document.createElement("a");
   const today = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `문수로비스타더파크_관심고객명단_${today}.csv`;
+  a.download = `문수로비스타_맞춤상담_고객명단_${today}.csv`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
