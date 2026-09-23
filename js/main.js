@@ -18,8 +18,8 @@ document.addEventListener("DOMContentLoaded", function () {
   // 5. 공인중개사용 관리자 대시보드
   initAdminDashboard();
 
-  // 6. 실시간 등록 알림 롤링 티커 (전환율 극대화 장치)
-  initLiveTicker();
+  // 6. 실시간 등록 알림 롤링 티커 (플로팅 알람 비활성화)
+  // initLiveTicker();
 
   // 7. 라이트박스 뷰어 줌/팬 제어 초기화
   initLightboxZoomControls();
@@ -691,6 +691,8 @@ function escapeHtml(str) {
  * 실시간 등록 알림 롤링 티커 로직 (Social Proof)
  */
 function initLiveTicker() {
+  // 플로팅 알람 비활성화
+  return;
   const tickerWrap = document.getElementById("liveTickerWrap");
   const tickerText = document.getElementById("tickerText");
   const btnClose = document.getElementById("btnTickerClose");

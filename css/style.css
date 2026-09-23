@@ -494,33 +494,10 @@ img {
 }
 
 /* --------------------------------------------------
-   실시간 등록 롤링 티커 알림 (Social Proof Ticker)
+   실시간 등록 롤링 티커 알림 (Social Proof Ticker) - 비활성화
    -------------------------------------------------- */
 .live-ticker-wrap {
-  position: fixed;
-  bottom: 80px;
-  left: 20px;
-  background: rgba(255, 255, 255, 0.97);
-  border: 1.5px solid var(--gold);
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-  z-index: 850;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 330px;
-  animation: slideUpFade 0.4s ease-out;
-  backdrop-filter: blur(8px);
-}
-
-@media (max-width: 768px) {
-  .live-ticker-wrap {
-    bottom: 74px;
-    left: 12px;
-    right: 12px;
-    max-width: calc(100% - 24px);
-  }
+  display: none !important;
 }
 
 .ticker-avatar {
