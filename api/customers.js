@@ -1,6 +1,5 @@
-// Vercel Serverless Function: GET/DELETE /api/customers (관리자 전용)
+// Vercel Serverless Function: GET/DELETE /api/customers (분양팀 방문예약 관리자 전용)
 module.exports = async (req, res) => {
-  // CORS 설정
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-admin-password');
@@ -9,7 +8,6 @@ module.exports = async (req, res) => {
     return res.status(200).end();
   }
 
-  // 관리자 비밀번호 검증
   const adminPassword = process.env.ADMIN_PASSWORD || '1234';
   const providedPassword = req.headers['x-admin-password'] || req.query.password;
 
@@ -20,7 +18,6 @@ module.exports = async (req, res) => {
   const supabaseUrl = process.env.SUPABASE_URL || 'https://lalmyznpdqzjshewndyp.supabase.co';
   const supabaseKey = process.env.SUPABASE_KEY;
 
-  // 1. DELETE 요청 (특정 고객 삭제)
   if (req.method === 'DELETE') {
     const id = req.query.id;
     if (!id) {
@@ -47,7 +44,6 @@ module.exports = async (req, res) => {
     }
   }
 
-  // 2. GET 요청 (고객 명단 조회 또는 CSV 엑셀 다운로드)
   if (req.method === 'GET') {
     try {
       const response = await fetch(
@@ -66,36 +62,31 @@ module.exports = async (req, res) => {
 
       const rows = await response.json();
 
-      // 메시지 필드에서 상세 정보 파싱
       const parsedList = rows.map((r, index) => {
         const msg = r.message || '';
-        const consultMatch = msg.match(/\[상담분야\]\s*([^\n]+)/);
-        const birthMatch = msg.match(/\[생년월일\]\s*([^\n]+)/);
-        const typeMatch = msg.match(/\[희망평형\]\s*([^\n]+)/);
-        const purposeMatch = msg.match(/\[분양목적\]\s*([^\n]+)/);
-        const regionMatch = msg.match(/\[거주지역\]\s*([^\n]+)/);
-        const memoMatch = msg.match(/\[상담메모\]\s*([\s\S]*)$/);
+        const visitorMatch = msg.match(/\[예약인원\]\s*([^\n]+)/);
+        const dateTimeMatch = msg.match(/\[방문희망일시\]\s*([^\n]+)/);
+        const typeMatch = msg.match(/\[(?:관심타입|희망평형)\]\s*([^\n]+)/);
+        const memoMatch = msg.match(/\[(?:문의사항\/차량번호|상담메모)\]\s*([\s\S]*)$/);
 
         return {
           no: rows.length - index,
           id: r.id,
           name: r.name,
           phone: r.phone,
-          birth: birthMatch ? birthMatch[1].trim() : '-',
-          consultType: consultMatch ? consultMatch[1].trim() : (r.property_title && r.property_title.includes('(') ? r.property_title.replace(/^.*\((.*)\).*$/, '$1') : '청약 케어'),
-          housingType: typeMatch ? typeMatch[1].trim() : '전용 84㎡',
-          purpose: purposeMatch ? purposeMatch[1].trim() : '실거주',
-          region: regionMatch ? regionMatch[1].trim() : '울산 남구',
-          message: memoMatch && memoMatch[1] !== '없음' ? memoMatch[1].trim() : '',
+          visitorCount: visitorMatch ? visitorMatch[1].trim() : '1명',
+          visitDateTime: dateTimeMatch ? dateTimeMatch[1].trim() : '-',
+          housingType: typeMatch ? typeMatch[1].trim() : '84㎡A',
+          message: memoMatch && memoMatch[1].trim() !== '없음' ? memoMatch[1].trim() : '',
+          property_title: r.property_title || '문수로 비스타 더파크',
           created_at: r.created_at,
           status: r.status || 'pending'
         };
       });
 
-      // CSV 다운로드 요청인 경우
       if (req.query.export === 'csv') {
-        let csvContent = '\uFEFF'; // Excel 한글 깨짐 방지 UTF-8 BOM
-        csvContent += '번호,성함,연락처,생년월일,상담분야,희망평형,목적,거주지역,상담메모,등록일시\n';
+        let csvContent = '\uFEFF';
+        csvContent += '번호,성함,연락처,예약인원,방문희망일시,관심타입,메모/차량번호,구분,접수일시\n';
 
         parsedList.forEach(item => {
           const escapeCsv = val => `"${String(val || '').replace(/"/g, '""')}"`;
@@ -104,18 +95,17 @@ module.exports = async (req, res) => {
             item.no,
             escapeCsv(item.name),
             escapeCsv(item.phone),
-            escapeCsv(item.birth),
-            escapeCsv(item.consultType),
+            escapeCsv(item.visitorCount),
+            escapeCsv(item.visitDateTime),
             escapeCsv(item.housingType),
-            escapeCsv(item.purpose),
-            escapeCsv(item.region),
             escapeCsv(item.message),
+            escapeCsv(item.property_title),
             escapeCsv(dateStr)
           ].join(',') + '\n';
         });
 
         res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-        res.setHeader('Content-Disposition', 'attachment; filename="vista_thepark_customers.csv"');
+        res.setHeader('Content-Disposition', 'attachment; filename="munsuro_vista_visit_reservations.csv"');
         return res.status(200).send(csvContent);
       }
 

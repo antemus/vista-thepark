@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vista-thepark.irunda.co.kr/sitemap.xml
+Sitemap: https://munsuro-vista-park.co.kr/sitemap.xml

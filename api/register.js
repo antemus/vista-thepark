@@ -1,4 +1,5 @@
 // Vercel Serverless Function: POST /api/register
+// 문수로 비스타 더파크 분양팀 방문예약 및 홈페이지 문의 접수 -> 이룬다CRM (Supabase public_inquiries) 연동
 module.exports = async (req, res) => {
   // CORS 설정
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -32,34 +33,45 @@ module.exports = async (req, res) => {
       body = {};
     }
 
-    const { userName, userPhone, userBirth, consultType, housingType, purpose, userRegion, userMessage } = body;
+    const {
+      userName,
+      userPhone,
+      visitorCount,
+      visitDate,
+      visitTime,
+      housingType,
+      userMessage
+    } = body;
 
     if (!userName || !userName.trim()) {
       return res.status(400).json({ error: '성함을 입력해주세요.' });
     }
     if (!userPhone || !userPhone.trim()) {
-      return res.status(400).json({ error: '휴대폰 번호를 입력해주세요.' });
-    }
-    if (!userBirth || !/^\d{6}$/.test(userBirth.trim())) {
-      return res.status(400).json({ error: '주민등록상 생년월일 6자리를 정확히 입력해주세요.' });
+      return res.status(400).json({ error: '연락처를 입력해주세요.' });
     }
 
     const cleanName = userName.trim();
     const cleanPhone = userPhone.trim();
-    const cleanBirth = userBirth.trim();
-    const cleanConsultType = (consultType || '문수로 비스타 청약 케어').trim();
-    const cleanHousingType = housingType || '전용 84㎡';
-    const cleanPurpose = purpose || '실거주 목적';
-    const cleanRegion = userRegion || '울산 남구';
+    const cleanVisitorCount = (visitorCount || '1명').trim();
+    const cleanVisitDate = (visitDate || '미지정').trim();
+    const cleanVisitTime = (visitTime || '').trim();
+    const cleanVisitDateTime = cleanVisitTime ? `${cleanVisitDate} ${cleanVisitTime}` : cleanVisitDate;
+    const cleanHousingType = (housingType || '84㎡A').trim();
     const cleanMemo = (userMessage || '').trim();
 
-    // Supabase public_inquiries 규격에 맞춘 상세 포맷팅 (상담분야 포함)
-    const formattedMessage = `[상담분야] ${cleanConsultType}\n[생년월일] ${cleanBirth}\n[희망평형] ${cleanHousingType}\n[분양목적] ${cleanPurpose}\n[거주지역] ${cleanRegion}\n[상담메모] ${cleanMemo || '없음'}`;
+    // 이룬다CRM public_inquiries 홈페이지 문의 규격에 맞춘 상세 포맷팅
+    const formattedMessage = [
+      `[접수구분] 문수로 비스타 더파크 방문예약 (대표번호 1866-4660)`,
+      `[예약인원] ${cleanVisitorCount}`,
+      `[방문희망일시] ${cleanVisitDateTime}`,
+      `[관심타입] ${cleanHousingType}`,
+      `[문의사항/차량번호] ${cleanMemo || '없음'}`
+    ].join('\n');
 
     const supabaseUrl = process.env.SUPABASE_URL || 'https://lalmyznpdqzjshewndyp.supabase.co';
     const supabaseKey = process.env.SUPABASE_KEY;
 
-    // Supabase public_inquiries 테이블에 INSERT (이룬다 Land CRM과 100% 동기화)
+    // Supabase public_inquiries 테이블에 INSERT (이룬다 Land CRM 홈페이지 문의 접수 동기화)
     const response = await fetch(`${supabaseUrl}/rest/v1/public_inquiries`, {
       method: 'POST',
       headers: {
@@ -72,7 +84,7 @@ module.exports = async (req, res) => {
         name: cleanName,
         phone: cleanPhone,
         inquiry_type: 'vista_thepark',
-        property_title: `문수로 비스타 (${cleanConsultType})`,
+        property_title: `문수로 비스타 더파크 (방문예약 · ${cleanVisitDateTime})`,
         message: formattedMessage,
         status: 'pending'
       })
@@ -81,13 +93,13 @@ module.exports = async (req, res) => {
     if (!response.ok) {
       const errorText = await response.text();
       console.error('Supabase error:', errorText);
-      return res.status(500).json({ error: '데이터베이스 저장 중 오류가 발생했습니다.' });
+      return res.status(500).json({ error: '이룬다CRM 데이터베이스 저장 중 오류가 발생했습니다.' });
     }
 
     const data = await response.json();
     return res.status(201).json({
       success: true,
-      message: '1:1 맞춤 상담 신청이 완료되었습니다.',
+      message: '문수로 비스타 더파크 견본주택 방문예약이 완료되었습니다.',
       id: data && data[0] ? data[0].id : null,
       created_at: data && data[0] ? data[0].created_at : new Date().toISOString()
     });

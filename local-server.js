@@ -1,14 +1,12 @@
 /**
- * 문수로 비스타 더파크 - 로컬 개발 및 독립 호스팅용 Node.js 서버
- * (Node.js 내장 모듈만 사용하여 npm install 없이 즉시 구동 가능)
+ * 문수로 비스타 더파크 분양팀 공식 방문예약 홈페이지 - 로컬 개발 및 독립 호스팅용 Node.js 서버
  */
 
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const url = require('node:url');
 
-// .env.local 환경변수 수동 로드
+// .env.local 환경변수 로드
 const envPath = path.join(__dirname, '.env.local');
 if (fs.existsSync(envPath)) {
   const envContent = fs.readFileSync(envPath, 'utf8');
@@ -39,15 +37,24 @@ const MIME_TYPES = {
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
-  '.txt': 'text/plain; charset=utf-8'
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8'
 };
+
+// 공식 홈페이지 서브페이지 라우트 목록 (/76, /104, /short-form 등 직접 접속 시 index.html 제공)
+const SPA_ROUTES = new Set([
+  '/', '/37', '/39', '/47', '/76', '/79', '/89', '/90', '/92', '/97', '/104',
+  '/111', '/112', '/113', '/114', '/115', '/116', '/117', '/118', '/119',
+  '/120', '/121', '/125', '/126', '/127', '/128', '/129', '/130', '/131',
+  '/132', '/133', '/134', '/135', '/136', '/138', '/139',
+  '/emodel-84a', '/emodel-84b', '/short-form', '/youtube-pr', '/magazine'
+]);
 
 const server = http.createServer((req, res) => {
   const reqUrl = new URL(req.url, `http://${req.headers.host || 'localhost:3000'}`);
   const pathname = reqUrl.pathname;
   const query = Object.fromEntries(reqUrl.searchParams);
 
-  // Vercel Serverless 호환 래퍼 생성
   const enhanceResponse = () => {
     res.status = function (code) {
       this.statusCode = code;
@@ -96,10 +103,10 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // 2. 정적 파일 서비스
-  let filePath = path.join(__dirname, pathname === '/' ? 'index.html' : pathname);
+  // 2. SPA 라우트 및 정적 파일 서비스
+  const targetRelPath = SPA_ROUTES.has(pathname) ? 'index.html' : pathname;
+  let filePath = path.join(__dirname, targetRelPath);
 
-  // 보안: 디렉터리 탐색 방지
   if (!filePath.startsWith(__dirname)) {
     res.statusCode = 403;
     res.end('Forbidden');
@@ -108,7 +115,6 @@ const server = http.createServer((req, res) => {
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      // 404 처리
       res.statusCode = 404;
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.end('<h1>404 Not Found</h1>');
@@ -127,9 +133,9 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log(`\n======================================================`);
-  console.log(`🚀 [문수로 비스타 더파크] 웹 서버 구동 완료!`);
+  console.log(`🏢 [문수로 비스타 더파크] 분양팀 방문예약 홈페이지 구동 완료!`);
+  console.log(`📞 방문예약 대표번호: 1866-4660`);
   console.log(`📡 접속 URL: http://localhost:${PORT}`);
-  console.log(`🗄️  Supabase DB 연동: ${process.env.SUPABASE_URL || '연결됨'}`);
-  console.log(`🔑 관리자 패널 단축키: Ctrl + Shift + A (비밀번호: ${process.env.ADMIN_PASSWORD || '1234'})`);
+  console.log(`🗄️  이룬다CRM (Supabase public_inquiries) 연동 활성`);
   console.log(`======================================================\n`);
 });
