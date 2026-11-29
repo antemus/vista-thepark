@@ -239,7 +239,7 @@ function handleRouteRender(rawPath, scrollToTop) {
     if (homeView) homeView.style.display = "block";
     if (subpageView) subpageView.style.display = "none";
     if (popupContainer) checkPopupContainerVisibility();
-    document.title = "문수로 비스타 더파크 | 공식 분양안내 및 견본주택 방문예약 (1866-4660)";
+    document.title = "문수로 비스타 더파크 분양 | 방문예약 1866-4660";
     updateGnbActiveState(null);
     if (scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
     return;
