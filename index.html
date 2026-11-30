@@ -390,13 +390,13 @@
               </div>
 
               <form class="visit-reservation-form" id="mainVisitForm" autocomplete="off">
-                <!-- 1. 성함 -->
+                <!-- 1. 성함 (필수) -->
                 <div class="imweb-field-group">
                   <label class="imweb-label" for="mainUserName">성함 <span class="req-dot">*</span></label>
                   <input type="text" id="mainUserName" name="userName" class="imweb-input" placeholder="성함을 입력해 주세요" required maxlength="20">
                 </div>
 
-                <!-- 2. 연락처 (공식 홈페이지와 동일한 3칸 전화번호 입력) -->
+                <!-- 2. 연락처 (필수) -->
                 <div class="imweb-field-group">
                   <label class="imweb-label">연락처 <span class="req-dot">*</span></label>
                   <div class="phone-triple-row">
@@ -408,72 +408,78 @@
                   </div>
                 </div>
 
-                <!-- 3. 예약인원 (1명, 2명, 3명, 4명, 기타 직접입력) -->
+                <!-- 3. 방문희망일 (필수) -->
                 <div class="imweb-field-group">
-                  <label class="imweb-label">예약인원 <span class="req-dot">*</span></label>
-                  <div class="visitor-radio-wrap">
-                    <label class="imweb-radio-item">
-                      <input type="radio" name="visitorCount" value="1명" checked>
-                      <span>1명</span>
-                    </label>
-                    <label class="imweb-radio-item">
-                      <input type="radio" name="visitorCount" value="2명">
-                      <span>2명</span>
-                    </label>
-                    <label class="imweb-radio-item">
-                      <input type="radio" name="visitorCount" value="3명">
-                      <span>3명</span>
-                    </label>
-                    <label class="imweb-radio-item">
-                      <input type="radio" name="visitorCount" value="4명">
-                      <span>4명</span>
-                    </label>
-                    <div class="imweb-radio-etc">
-                      <label class="imweb-radio-item">
-                        <input type="radio" name="visitorCount" value="기타">
-                        <span>기타 :</span>
-                      </label>
-                      <input type="text" name="visitorCountEtc" class="imweb-input etc-inline-input" placeholder="직접입력" maxlength="20">
-                    </div>
-                  </div>
+                  <label class="imweb-label">방문희망일 <span class="req-dot">*</span></label>
+                  <input type="date" name="visitDate" class="imweb-input" required aria-label="방문희망일">
                 </div>
 
-                <!-- 4. 방문예약 시간 (년/월/일 & 시/분) -->
-                <div class="imweb-field-group">
-                  <label class="imweb-label">방문예약 시간 <span class="req-dot">*</span></label>
-                  <div class="datetime-split-row">
-                    <div class="datetime-col">
-                      <input type="date" name="visitDate" class="imweb-input" required aria-label="방문예약 날짜">
-                    </div>
-                    <div class="datetime-col">
-                      <select name="visitTime" class="imweb-input" required aria-label="방문예약 시간">
+                <!-- 4. 추가 선택사항 (접기/펼치기 - 방문시간, 인원, 관심타입, 차량번호) -->
+                <details class="optional-fields-box">
+                  <summary class="optional-fields-summary">
+                    <span>+ 추가 선택사항 입력 (방문시간 · 인원 · 관심타입 · 차량번호)</span>
+                    <small class="opt-pill">선택</small>
+                  </summary>
+                  <div class="optional-fields-body">
+                    <div class="imweb-field-group">
+                      <label class="imweb-label">방문희망시간</label>
+                      <select name="visitTime" class="imweb-input" aria-label="방문예약 시간">
+                        <option value="시간 협의" selected>시간 협의 (상담 후 결정)</option>
                         <option value="10:00">오전 10:00</option>
                         <option value="11:00">오전 11:00</option>
                         <option value="12:00">오후 12:00</option>
                         <option value="13:00">오후 01:00</option>
-                        <option value="14:00" selected>오후 02:00</option>
+                        <option value="14:00">오후 02:00</option>
                         <option value="15:00">오후 03:00</option>
                         <option value="16:00">오후 04:00</option>
                         <option value="17:00">오후 05:00</option>
                         <option value="18:00">오후 06:00 (시간외 예약)</option>
                       </select>
                     </div>
-                  </div>
-                </div>
 
-                <!-- 5. 관심타입 / 문의사항 (선택) -->
-                <div class="imweb-field-group">
-                  <label class="imweb-label">관심타입 및 문의사항 <small style="font-weight:400; color:#888;">(선택)</small></label>
-                  <div class="unit-choice-row">
-                    <label class="imweb-radio-item"><input type="radio" name="unitType" value="84㎡A" checked><span>84㎡A</span></label>
-                    <label class="imweb-radio-item"><input type="radio" name="unitType" value="84㎡B"><span>84㎡B</span></label>
-                    <label class="imweb-radio-item"><input type="radio" name="unitType" value="68㎡"><span>68㎡</span></label>
-                    <label class="imweb-radio-item"><input type="radio" name="unitType" value="전체/선착순동호지정"><span>선착순 로얄층 문의</span></label>
-                  </div>
-                  <input type="text" name="memo" class="imweb-input" style="margin-top:8px;" placeholder="차량번호(무료주차 등록) 또는 궁금하신 사항을 남겨주세요 (선택)">
-                </div>
+                    <div class="imweb-field-group">
+                      <label class="imweb-label">예약인원</label>
+                      <div class="visitor-radio-wrap">
+                        <label class="imweb-radio-item">
+                          <input type="radio" name="visitorCount" value="1명" checked>
+                          <span>1명</span>
+                        </label>
+                        <label class="imweb-radio-item">
+                          <input type="radio" name="visitorCount" value="2명">
+                          <span>2명</span>
+                        </label>
+                        <label class="imweb-radio-item">
+                          <input type="radio" name="visitorCount" value="3명">
+                          <span>3명</span>
+                        </label>
+                        <label class="imweb-radio-item">
+                          <input type="radio" name="visitorCount" value="4명">
+                          <span>4명</span>
+                        </label>
+                        <div class="imweb-radio-etc">
+                          <label class="imweb-radio-item">
+                            <input type="radio" name="visitorCount" value="기타">
+                            <span>기타 :</span>
+                          </label>
+                          <input type="text" name="visitorCountEtc" class="imweb-input etc-inline-input" placeholder="직접입력" maxlength="20">
+                        </div>
+                      </div>
+                    </div>
 
-                <!-- 6. 개인정보 수집 및 이용 동의 (공식 홈페이지와 동일한 스크롤 약관 박스) -->
+                    <div class="imweb-field-group" style="margin-bottom: 12px;">
+                      <label class="imweb-label">관심타입 및 문의사항</label>
+                      <div class="unit-choice-row">
+                        <label class="imweb-radio-item"><input type="radio" name="unitType" value="84㎡A" checked><span>84㎡A</span></label>
+                        <label class="imweb-radio-item"><input type="radio" name="unitType" value="84㎡B"><span>84㎡B</span></label>
+                        <label class="imweb-radio-item"><input type="radio" name="unitType" value="68㎡"><span>68㎡</span></label>
+                        <label class="imweb-radio-item"><input type="radio" name="unitType" value="전체/선착순동호지정"><span>선착순 로얄층 문의</span></label>
+                      </div>
+                      <input type="text" name="memo" class="imweb-input" style="margin-top:8px;" placeholder="차량번호(무료주차 등록) 또는 궁금하신 사항을 남겨주세요 (선택)">
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 5. 개인정보 수집 및 이용 동의 -->
                 <div class="imweb-field-group">
                   <label class="imweb-label">개인정보 수집 및 이용 동의 <span class="req-dot">*</span></label>
                   <div class="privacy-scroll-box" tabindex="0">
@@ -490,8 +496,8 @@
                   </label>
                 </div>
 
-                <!-- 7. 작성 버튼 -->
-                <button type="submit" class="btn-imweb-submit">작성</button>
+                <!-- 6. 전환율 최적화 CTA 버튼 -->
+                <button type="submit" class="btn-imweb-submit">무료 방문예약 &amp; 사은품 신청하기</button>
               </form>
             </div>
           </div>
@@ -707,51 +713,58 @@
               </div>
 
               <div class="imweb-field-group">
-                <label class="imweb-label">예약인원 <span class="req-dot">*</span></label>
-                <div class="visitor-radio-wrap">
-                  <label class="imweb-radio-item"><input type="radio" name="visitorCount" value="1명" checked><span>1명</span></label>
-                  <label class="imweb-radio-item"><input type="radio" name="visitorCount" value="2명"><span>2명</span></label>
-                  <label class="imweb-radio-item"><input type="radio" name="visitorCount" value="3명"><span>3명</span></label>
-                  <label class="imweb-radio-item"><input type="radio" name="visitorCount" value="4명"><span>4명</span></label>
-                  <div class="imweb-radio-etc">
-                    <label class="imweb-radio-item"><input type="radio" name="visitorCount" value="기타"><span>기타 :</span></label>
-                    <input type="text" name="visitorCountEtc" class="imweb-input etc-inline-input" placeholder="직접입력" maxlength="20">
-                  </div>
-                </div>
+                <label class="imweb-label">방문희망일 <span class="req-dot">*</span></label>
+                <input type="date" name="visitDate" class="imweb-input" required aria-label="방문희망일">
               </div>
 
-              <div class="imweb-field-group">
-                <label class="imweb-label">방문예약 시간 <span class="req-dot">*</span></label>
-                <div class="datetime-split-row">
-                  <div class="datetime-col">
-                    <input type="date" name="visitDate" class="imweb-input" required aria-label="방문예약 날짜">
-                  </div>
-                  <div class="datetime-col">
-                    <select name="visitTime" class="imweb-input" required aria-label="방문예약 시간">
+              <details class="optional-fields-box">
+                <summary class="optional-fields-summary">
+                  <span>+ 추가 선택사항 입력 (방문시간 · 인원 · 관심타입 · 차량번호)</span>
+                  <small class="opt-pill">선택</small>
+                </summary>
+                <div class="optional-fields-body">
+                  <div class="imweb-field-group">
+                    <label class="imweb-label">방문희망시간</label>
+                    <select name="visitTime" class="imweb-input" aria-label="방문예약 시간">
+                      <option value="시간 협의" selected>시간 협의 (상담 후 결정)</option>
                       <option value="10:00">오전 10:00</option>
                       <option value="11:00">오전 11:00</option>
                       <option value="12:00">오후 12:00</option>
                       <option value="13:00">오후 01:00</option>
-                      <option value="14:00" selected>오후 02:00</option>
+                      <option value="14:00">오후 02:00</option>
                       <option value="15:00">오후 03:00</option>
                       <option value="16:00">오후 04:00</option>
                       <option value="17:00">오후 05:00</option>
                       <option value="18:00">오후 06:00 (시간외 예약)</option>
                     </select>
                   </div>
-                </div>
-              </div>
 
-              <div class="imweb-field-group">
-                <label class="imweb-label">관심타입 및 문의사항 <small style="font-weight:400; color:#888;">(선택)</small></label>
-                <div class="unit-choice-row">
-                  <label class="imweb-radio-item"><input type="radio" name="unitType" value="84㎡A" checked><span>84㎡A</span></label>
-                  <label class="imweb-radio-item"><input type="radio" name="unitType" value="84㎡B"><span>84㎡B</span></label>
-                  <label class="imweb-radio-item"><input type="radio" name="unitType" value="68㎡"><span>68㎡</span></label>
-                  <label class="imweb-radio-item"><input type="radio" name="unitType" value="전체/선착순동호지정"><span>선착순 로얄층 문의</span></label>
+                  <div class="imweb-field-group">
+                    <label class="imweb-label">예약인원</label>
+                    <div class="visitor-radio-wrap">
+                      <label class="imweb-radio-item"><input type="radio" name="visitorCount" value="1명" checked><span>1명</span></label>
+                      <label class="imweb-radio-item"><input type="radio" name="visitorCount" value="2명"><span>2명</span></label>
+                      <label class="imweb-radio-item"><input type="radio" name="visitorCount" value="3명"><span>3명</span></label>
+                      <label class="imweb-radio-item"><input type="radio" name="visitorCount" value="4명"><span>4명</span></label>
+                      <div class="imweb-radio-etc">
+                        <label class="imweb-radio-item"><input type="radio" name="visitorCount" value="기타"><span>기타 :</span></label>
+                        <input type="text" name="visitorCountEtc" class="imweb-input etc-inline-input" placeholder="직접입력" maxlength="20">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="imweb-field-group" style="margin-bottom: 12px;">
+                    <label class="imweb-label">관심타입 및 문의사항</label>
+                    <div class="unit-choice-row">
+                      <label class="imweb-radio-item"><input type="radio" name="unitType" value="84㎡A" checked><span>84㎡A</span></label>
+                      <label class="imweb-radio-item"><input type="radio" name="unitType" value="84㎡B"><span>84㎡B</span></label>
+                      <label class="imweb-radio-item"><input type="radio" name="unitType" value="68㎡"><span>68㎡</span></label>
+                      <label class="imweb-radio-item"><input type="radio" name="unitType" value="전체/선착순동호지정"><span>선착순 로얄층 문의</span></label>
+                    </div>
+                    <input type="text" name="memo" class="imweb-input" style="margin-top:8px;" placeholder="차량번호(무료주차 등록) 또는 궁금하신 사항을 남겨주세요 (선택)">
+                  </div>
                 </div>
-                <input type="text" name="memo" class="imweb-input" style="margin-top:8px;" placeholder="차량번호(무료주차 등록) 또는 궁금하신 사항을 남겨주세요 (선택)">
-              </div>
+              </details>
 
               <div class="imweb-field-group">
                 <label class="imweb-label">개인정보 수집 및 이용 동의 <span class="req-dot">*</span></label>
@@ -769,7 +782,7 @@
                 </label>
               </div>
 
-              <button type="submit" class="btn-imweb-submit">작성</button>
+              <button type="submit" class="btn-imweb-submit">무료 방문예약 &amp; 사은품 신청하기</button>
             </form>
           </div>
         </div>
@@ -849,19 +862,18 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="9" y1="12" x2="21" y2="12"/></svg>
       <span>평면정보</span>
     </a>
+    <a href="/138" class="quick-menu-btn" onclick="return handleSpaLink(event, '/138')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+      <span>홍보영상</span>
+    </a>
     <button type="button" class="quick-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">TOP ▲</button>
   </aside>
 
-  <!-- 모바일 하단 버건디 고정바 (공식 홈페이지와 동일: 방문예약 | 주차등록 | 1866-4660) -->
+  <!-- 모바일 하단 버건디 고정바 (방문예약 | 1866-4660 2분할) -->
   <nav class="mobile-bottom-bar" aria-label="모바일 하단 빠른 메뉴">
     <a href="/104" class="m-bar-item" onclick="return handleSpaLink(event, '/104')">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span>방문예약</span>
-    </a>
-    <span class="m-bar-divider"></span>
-    <a href="/104" class="m-bar-item" onclick="return handleSpaLink(event, '/104')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
-      <span>주차등록</span>
     </a>
     <span class="m-bar-divider"></span>
     <a href="tel:1866-4660" class="m-bar-item phone">
@@ -952,6 +964,21 @@
 
   <script src="/js/config.js"></script>
   <script src="/js/main.js"></script>
+
+  <!-- 네이버 검색광고 전환추적(프리미엄 로그분석) 공통 스크립트 -->
+  <script type="text/javascript" src="https://wcs.naver.net/wcslog.js"></script>
+  <script type="text/javascript">
+    (function () {
+      var naverWcsId = window.SITE_CONFIG && window.SITE_CONFIG.analytics && window.SITE_CONFIG.analytics.naverWcsId;
+      if (!naverWcsId) return;
+      if (!window.wcs_add) window.wcs_add = {};
+      window.wcs_add["wa"] = naverWcsId;
+      if (window.wcs) {
+        wcs.inflow("munsuro-vista-park.co.kr");
+        wcs_do();
+      }
+    })();
+  </script>
 
   <!-- Vercel Web Analytics & Speed Insights -->
   <script>

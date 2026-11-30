@@ -490,7 +490,7 @@ async function submitVisitReservation(form) {
   }
 
   const visitDate = form.elements["visitDate"]?.value || "";
-  const visitTime = form.elements["visitTime"]?.value || "14:00";
+  const visitTime = form.elements["visitTime"]?.value || "시간 협의";
   const unitType = form.elements["unitType"]?.value || "84㎡A";
   const memo = (form.elements["memo"]?.value || "").trim();
   const privacyAgree = form.elements["privacyAgree"]?.checked;
@@ -508,7 +508,7 @@ async function submitVisitReservation(form) {
   }
 
   if (!visitDate) {
-    alert("방문예약 날짜를 선택해 주세요.");
+    alert("방문희망일을 선택해 주세요.");
     form.elements["visitDate"]?.focus();
     return;
   }
@@ -519,7 +519,7 @@ async function submitVisitReservation(form) {
   }
 
   const submitBtn = form.querySelector(".btn-imweb-submit");
-  const originalText = submitBtn ? submitBtn.textContent : "작성";
+  const originalText = submitBtn ? submitBtn.textContent : "무료 방문예약 & 사은품 신청하기";
   if (submitBtn) {
     submitBtn.disabled = true;
     submitBtn.textContent = "방문예약 접수 중...";
@@ -560,6 +560,9 @@ async function submitVisitReservation(form) {
       throw new Error(errData.error || "방문예약 접수 중 오류가 발생했습니다.");
     }
 
+    // 네이버 검색광고 전환추적 (방문예약 완료 시 lead 전환 전송)
+    trackNaverConversion();
+
     // 완료 모달 표시
     showReservationSuccessModal(record);
     form.reset();
@@ -574,6 +577,18 @@ async function submitVisitReservation(form) {
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;
     }
+  }
+}
+
+function trackNaverConversion() {
+  try {
+    const naverWcsId = window.SITE_CONFIG && window.SITE_CONFIG.analytics && window.SITE_CONFIG.analytics.naverWcsId;
+    if (!naverWcsId || typeof window.wcs === "undefined") return;
+    if (!window.wcs_add) window.wcs_add = {};
+    window.wcs_add["wa"] = naverWcsId;
+    window.wcs.trans({ type: "lead" });
+  } catch (e) {
+    console.warn("Naver conversion tracking skipped:", e);
   }
 }
 

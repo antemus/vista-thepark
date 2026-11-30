@@ -32,6 +32,11 @@ const SITE_CONFIG = {
     storageKey: "munsuro_vista_visit_reservations_v2"
   },
 
+  // 네이버 검색광고 전환추적 (프리미엄 로그분석 공통키)
+  analytics: {
+    naverWcsId: "" // 네이버 검색광고 > 도구 > 프리미엄 로그분석에서 발급된 공통키 (예: "s_xxxxxxxxxxxx")
+  },
+
   // 전체 메뉴 및 서브페이지 라우팅 데이터 (정식 홈페이지 munsuro-vista-park.com 고화질 이미지 & 유튜브 영상 & 360 VR 완벽 연동)
   menus: [
     {
