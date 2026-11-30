@@ -74,30 +74,37 @@
     <div class="popuplayer-box" id="popup83">
       <div class="popup-cards-grid">
 
-        <!-- 1. 견본주택 방문예약 EVENT (백화점상품권 & 고급 타올 세트 3개입 + 1,2,3번 동일 폰트/아이콘 적용) -->
+        <!-- 1. 견본주택 방문예약 EVENT (선물상자 · 고급타올세트 · 백화점 상품권 1장) -->
         <div class="popup-slide-card" onclick="navigateToPage('/104'); closeAllPopups();">
           <img src="/images/popup_visit_event.png" alt="문수로 비스타 더파크 견본주택 방문예약 EVENT" class="popup-card-img">
-          <!-- 좌측 사은품 사진: 백화점 상품권 (신규 이미지) -->
-          <div class="popup-voucher-photo-patch">
-            <img src="/images/gift_dept_voucher.jpg?v=1" alt="백화점 상품권">
+          <!-- 3종 사은품 이미지 가로 3단 배치 -->
+          <div class="popup-gifts-grid-patch">
+            <div class="popup-gift-cell">
+              <img src="/images/gift_daily_box.jpg?v=1" alt="생활용품세트 선물상자">
+              <span class="popup-gift-caption">생활용품세트</span>
+            </div>
+            <div class="popup-gift-cell">
+              <img src="/images/gift_premium_towel.jpg?v=3" alt="고급타올세트">
+              <span class="popup-gift-caption">고급타올세트</span>
+            </div>
+            <div class="popup-gift-cell">
+              <img src="/images/gift_voucher_single.jpg?v=1" alt="백화점 상품권">
+              <span class="popup-gift-caption">백화점 상품권</span>
+            </div>
           </div>
-          <!-- 우측 사은품 사진: 고급 타올 세트 (3개입) -->
-          <div class="popup-towel-photo-patch">
-            <img src="/images/gift_premium_towel.jpg?v=3" alt="고급 타올 세트">
-          </div>
-          <!-- 1, 2, 3번 사은품 안내 전체를 동일한 폰트와 아이콘으로 통합 렌더링 -->
+          <!-- 1, 2번 + ※ 추가증정 문구 (동일 폰트 통일, 계약 문구 완전 제외) -->
           <div class="popup-event-list-patch">
             <div class="popup-event-row">
               <span class="event-num">1</span>
-              <span class="event-txt">상담 완료 시 <strong>백화점상품권</strong> 증정</span>
+              <span class="event-txt">방문 상담 시 <strong>생활용품세트</strong> 증정</span>
             </div>
             <div class="popup-event-row">
               <span class="event-num">2</span>
-              <span class="event-txt">가족 방문 시 <strong>고급 타올 세트</strong> 증정</span>
+              <span class="event-txt">부부·가족 동반 방문 시 <strong>고급타올세트</strong> 증정</span>
             </div>
-            <div class="popup-event-row">
-              <span class="event-num">3</span>
-              <span class="event-txt">계약 완료 시 <strong>특별한 혜택</strong> 선착순 증정</span>
+            <div class="popup-event-row popup-event-row-extra">
+              <span class="event-note-mark">※</span>
+              <span class="event-txt">추가증정 : <strong>백화점 상품권</strong></span>
             </div>
           </div>
         </div>
