@@ -767,3 +767,75 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+
+/* =========================================================
+   8. SHARE & BOOKMARK (모바일 카톡/문자 공유 + PC 주소 복사·즐겨찾기 안내)
+   ========================================================= */
+let siteToastTimer = null;
+
+async function handleShareOrBookmark(mode) {
+  const url = "https://munsuro-vista-park.co.kr/";
+  const title = "문수로 비스타 더파크 분양안내 · 방문예약";
+  const text = "계약금 500만원 · 중도금 60% 무이자! 문수로 비스타 더파크 선착순 동호지정 및 견본주택 방문예약 (대표번호 1866-4660)";
+
+  if (mode !== "copy" && navigator.share) {
+    try {
+      await navigator.share({ title: title, text: text, url: url });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  await copyUrlToClipboard(url);
+  const ua = navigator.userAgent || "";
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  const isMac = /Mac/i.test(navigator.platform || ua) && !isMobile;
+
+  if (isMobile) {
+    showSiteToast("주소가 복사되었습니다! 카카오톡(나와의 채팅)에 붙여넣어 저장해 두세요.");
+  } else if (isMac) {
+    showSiteToast("주소가 복사되었습니다! Cmd + D 를 누르시면 즐겨찾기에 저장됩니다.");
+  } else {
+    showSiteToast("주소가 복사되었습니다! Ctrl + D 를 누르시면 즐겨찾기에 저장됩니다.");
+  }
+}
+
+async function copyUrlToClipboard(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {
+    // fallback below
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    document.execCommand("copy");
+  } catch (e) {
+    // ignore
+  }
+  document.body.removeChild(textarea);
+  return true;
+}
+
+function showSiteToast(message) {
+  const toast = document.getElementById("siteToast");
+  if (!toast) {
+    alert(message);
+    return;
+  }
+  toast.textContent = message;
+  toast.classList.add("show");
+  if (siteToastTimer) clearTimeout(siteToastTimer);
+  siteToastTimer = setTimeout(function () {
+    toast.classList.remove("show");
+  }, 3600);
+}
