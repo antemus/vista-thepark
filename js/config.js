@@ -8,7 +8,7 @@ const SITE_CONFIG = {
     phone: "1866-4660",
     phoneHref: "tel:1866-4660",
     operationTitle: "문수로 비스타 더파크 분양홍보관",
-    parkingNotice: "방문 예약 후 방문하시면 사은품 증정 혜택과 함께 전담 상담사의 안내로 더욱 쾌적하게 관람하실 수 있습니다."
+    parkingNotice: "견본주택 무료주차가 가능합니다."
   },
 
   // 단지 기본 정보

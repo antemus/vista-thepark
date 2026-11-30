@@ -380,23 +380,22 @@
       <div class="section-container">
         <div class="reservation-split-grid">
 
-          <!-- 좌측: 견본주택 방문예약 안내 카드 (자체 HTML 디자인, 자동등록 및 관람불가 문구 제거) -->
+          <!-- 좌측: 공식 견본주택 방문예약 안내 카드 & 버튼 -->
           <div class="reservation-info-col">
-            <div class="res-guide-card">
-              <div class="res-guide-logo">
-                <img src="https://cdn.imweb.me/thumbnail/20261113/6a171c51ab641.png" alt="문수로 비스타 더파크">
+            <div class="res-card-graphic">
+              <div class="res-guide-card-html">
+                <img src="https://cdn.imweb.me/thumbnail/20261113/6a171c51ab641.png" alt="문수로 비스타 더파크" class="res-guide-logo">
+                <h3 class="res-guide-heading">견본주택 방문예약 안내</h3>
+                <div class="res-guide-divider"></div>
+                <div class="res-guide-lines">
+                  <p>견본주택은 <strong>사전예약제</strong>로 운영됩니다.</p>
+                  <p>원하시는 날짜·시간으로 <strong>예약 후 방문</strong>해 주시기 바랍니다.</p>
+                  <p>아래 예약 신청 및 대표번호로 유선예약도 가능합니다.</p>
+                  <p class="res-guide-highlight">방문 예약 후 방문하시면 사은품 증정 혜택과 함께<br>전담 상담사의 안내로 더욱 쾌적하게 관람하실 수 있습니다.</p>
+                  <p>무료주차가 가능합니다.</p>
+                </div>
+                <a href="#mainVisitForm" class="res-guide-pill-btn">방문예약</a>
               </div>
-              <span class="res-guide-eyebrow">MODEL HOUSE RESERVATION</span>
-              <h2 class="res-guide-title">견본주택 방문예약 안내</h2>
-              <p class="res-guide-lead">
-                <strong>방문 예약 후 방문하시면 사은품 증정 혜택과 함께</strong><br>
-                전담 상담사의 안내로 더욱 쾌적하게 관람하실 수 있습니다.
-              </p>
-              <ul class="res-guide-points">
-                <li><span>✓</span> 원하시는 날짜에 맞춰 아래 온라인 예약 및 대표번호(<strong>1866-4660</strong>) 유선 예약이 가능합니다.</li>
-                <li><span>✓</span> 방문 상담 시 <strong>생활용품세트</strong> · 부부·가족 동반 시 <strong>고급타올세트</strong> · VIP 특별 혜택 <strong>백화점 상품권</strong> 증정</li>
-                <li><span>✓</span> 견본주택 <strong>무료주차</strong>가 가능합니다. (울산 남구 달동 979번지)</li>
-              </ul>
             </div>
             <div class="res-info-action-bar">
               <div class="res-call-badge">
@@ -407,13 +406,13 @@
             </div>
           </div>
 
-          <!-- 우측: 방문예약 폼 (이룬다CRM 홈페이지 문의 자동 연동) -->
+          <!-- 우측: 공식 홈페이지 동일 방문예약 폼 (이룬다CRM 홈페이지 문의 자동 연동) -->
           <div class="reservation-form-col">
             <div class="official-form-card">
               <div class="official-form-header">
-                <span class="form-badge-crimson">방문예약 혜택 · 1:1 전담 상담</span>
+                <span class="form-badge-crimson">사전예약제 · 무료주차 가능</span>
                 <h2 class="official-form-title">견본주택 방문예약 신청</h2>
-                <p class="official-form-sub">방문 예약 후 방문하시면 사은품 증정 혜택과 함께 전담 상담사의 안내로 더욱 쾌적하게 관람하실 수 있습니다.</p>
+                <p class="official-form-sub">원하시는 날짜·시간으로 예약 후 방문해 주시면 로얄 동·호수 우선 상담 및 사은품 혜택을 드립니다.</p>
               </div>
 
               <form class="visit-reservation-form" id="mainVisitForm" autocomplete="off">
@@ -441,10 +440,10 @@
                   <input type="date" name="visitDate" class="imweb-input" required aria-label="방문희망일">
                 </div>
 
-                <!-- 4. 추가 선택사항 (접기/펼치기 - 방문시간, 인원, 관심타입, 문의메모) -->
+                <!-- 4. 추가 선택사항 (접기/펼치기 - 방문시간, 인원, 관심타입, 차량번호) -->
                 <details class="optional-fields-box">
                   <summary class="optional-fields-summary">
-                    <span>+ 추가 선택사항 입력 (방문시간 · 인원 · 관심타입 · 문의메모)</span>
+                    <span>+ 추가 선택사항 입력 (방문시간 · 인원 · 관심타입 · 문의사항)</span>
                     <small class="opt-pill">선택</small>
                   </summary>
                   <div class="optional-fields-body">
@@ -501,7 +500,7 @@
                         <label class="imweb-radio-item"><input type="radio" name="unitType" value="68㎡"><span>68㎡</span></label>
                         <label class="imweb-radio-item"><input type="radio" name="unitType" value="전체/선착순동호지정"><span>선착순 로얄층 문의</span></label>
                       </div>
-                      <input type="text" name="memo" class="imweb-input" style="margin-top:8px;" placeholder="궁금하신 사항이나 요청 메모를 남겨주세요 (선택)">
+                      <input type="text" name="memo" class="imweb-input" style="margin-top:8px;" placeholder="궁금하신 사항이나 상담 시 참고할 내용을 남겨주세요 (선택)">
                     </div>
                   </div>
                 </details>
@@ -515,7 +514,7 @@
                     1. 수집하는 개인정보 항목 : 성함, 연락처(휴대전화번호), 예약인원, 방문예약 일시, 관심타입, 상담문의 내용<br>
                     2. 개인정보의 수집 및 이용목적 : 견본주택 방문예약 확인, 선착순 잔여세대 동·호수 지정 안내 및 1:1 분양 상담<br>
                     3. 개인정보의 보유 및 이용기간 : 분양 상담 및 방문예약 서비스 종료 시까지 (고객 파기 요청 시 즉시 파기)<br>
-                    4. 동의 거부 권리 : 귀하는 개인정보 수집 및 이용에 동의를 거부할 권리가 있으나, 미동의 시 견본주택 방문예약 서비스 이용이 제한될 수 있습니다.
+                    4. 동의 거부 권리 : 귀하는 개인정보 수집 및 이용에 동의를 거부할 권리가 있으나, 미동의 시 견본주택 방문예약 및 상담 서비스 제공이 제한될 수 있습니다.
                   </div>
                   <label class="imweb-checkbox-label">
                     <input type="checkbox" name="privacyAgree" required checked>
@@ -653,7 +652,7 @@
             <div class="addr-map-btns">
               <a href="https://naver.me/G5kF5nTS" target="_blank" rel="noopener">네이버 지도</a>
               <a href="https://kko.to/uzV3nGJ2Cu" target="_blank" rel="noopener">카카오맵</a>
-              <a href="/104" onclick="return handleSpaLink(event, '/104')" class="crimson-link">방문예약 바로가기</a>
+              <a href="/104" onclick="return handleSpaLink(event, '/104')" class="crimson-link">견본주택 방문예약</a>
             </div>
           </div>
           <div class="contact-addr-card">
@@ -712,24 +711,25 @@
         <!-- 전용 방문예약 페이지(/104) 전용 폼 컨테이너 -->
         <div id="subpageReservationContainer" style="display: none;">
           <div class="subpage-res-banner">
-            <div class="res-guide-card compact">
-              <span class="res-guide-eyebrow">MODEL HOUSE RESERVATION</span>
-              <h2 class="res-guide-title">문수로 비스타 더파크 견본주택 방문예약 안내</h2>
-              <p class="res-guide-lead">
-                <strong>방문 예약 후 방문하시면 사은품 증정 혜택과 함께</strong> 전담 상담사의 안내로 더욱 쾌적하게 관람하실 수 있습니다.
-              </p>
-              <ul class="res-guide-points">
-                <li><span>✓</span> 아래 온라인 방문예약 및 대표번호(<strong>1866-4660</strong>) 유선 예약 모두 가능합니다.</li>
-                <li><span>✓</span> 견본주택 <strong>무료주차</strong>가 가능합니다. (울산 남구 달동 979번지)</li>
-              </ul>
+            <div class="res-guide-card-html subpage-guide">
+              <img src="https://cdn.imweb.me/thumbnail/20261113/6a171c51ab641.png" alt="문수로 비스타 더파크" class="res-guide-logo">
+              <h3 class="res-guide-heading">견본주택 방문예약 안내</h3>
+              <div class="res-guide-divider"></div>
+              <div class="res-guide-lines">
+                <p>견본주택은 <strong>사전예약제</strong>로 운영됩니다.</p>
+                <p>원하시는 날짜·시간으로 <strong>예약 후 방문</strong>해 주시기 바랍니다.</p>
+                <p>아래 예약 신청 및 대표번호로 유선예약도 가능합니다.</p>
+                <p class="res-guide-highlight">방문 예약 후 방문하시면 사은품 증정 혜택과 함께<br>전담 상담사의 안내로 더욱 쾌적하게 관람하실 수 있습니다.</p>
+                <p>무료주차가 가능합니다.</p>
+              </div>
             </div>
           </div>
 
           <div class="subpage-form-box">
             <div class="official-form-header">
-              <span class="form-badge-crimson">대표번호 1866-4660 · 방문예약 우선 안내</span>
+              <span class="form-badge-crimson">대표번호 1866-4660 · 무료주차 가능</span>
               <h2 class="official-form-title">문수로 비스타 더파크 견본주택 방문예약</h2>
-              <p class="official-form-sub">방문 예약 후 방문하시면 사은품 증정 혜택과 함께 전담 상담사의 안내로 더욱 쾌적하게 관람하실 수 있습니다.</p>
+              <p class="official-form-sub">견본주택은 사전예약제로 운영됩니다. 방문 예약 후 방문하시면 사은품 증정 혜택과 함께 전담 상담사의 안내로 더욱 쾌적하게 관람하실 수 있습니다.</p>
             </div>
 
             <form class="visit-reservation-form" id="subVisitForm" autocomplete="off">
@@ -756,7 +756,7 @@
 
               <details class="optional-fields-box">
                 <summary class="optional-fields-summary">
-                  <span>+ 추가 선택사항 입력 (방문시간 · 인원 · 관심타입 · 문의메모)</span>
+                  <span>+ 추가 선택사항 입력 (방문시간 · 인원 · 관심타입 · 문의사항)</span>
                   <small class="opt-pill">선택</small>
                 </summary>
                 <div class="optional-fields-body">
@@ -798,7 +798,7 @@
                       <label class="imweb-radio-item"><input type="radio" name="unitType" value="68㎡"><span>68㎡</span></label>
                       <label class="imweb-radio-item"><input type="radio" name="unitType" value="전체/선착순동호지정"><span>선착순 로얄층 문의</span></label>
                     </div>
-                    <input type="text" name="memo" class="imweb-input" style="margin-top:8px;" placeholder="궁금하신 사항이나 요청 메모를 남겨주세요 (선택)">
+                    <input type="text" name="memo" class="imweb-input" style="margin-top:8px;" placeholder="궁금하신 사항이나 상담 시 참고할 내용을 남겨주세요 (선택)">
                   </div>
                 </div>
               </details>
@@ -811,7 +811,7 @@
                   1. 수집하는 개인정보 항목 : 성함, 연락처(휴대전화번호), 예약인원, 방문예약 일시, 관심타입, 상담문의 내용<br>
                   2. 개인정보의 수집 및 이용목적 : 견본주택 방문예약 확인, 선착순 잔여세대 동·호수 지정 안내 및 1:1 분양 상담<br>
                   3. 개인정보의 보유 및 이용기간 : 분양 상담 및 방문예약 서비스 종료 시까지 (고객 파기 요청 시 즉시 파기)<br>
-                  4. 동의 거부 권리 : 귀하는 개인정보 수집 및 이용에 동의를 거부할 권리가 있으나, 미동의 시 견본주택 방문예약 서비스 이용이 제한될 수 있습니다.
+                  4. 동의 거부 권리 : 귀하는 개인정보 수집 및 이용에 동의를 거부할 권리가 있으나, 미동의 시 견본주택 방문예약 및 상담 서비스 제공이 제한될 수 있습니다.
                 </div>
                 <label class="imweb-checkbox-label">
                   <input type="checkbox" name="privacyAgree" required checked>

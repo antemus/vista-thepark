@@ -908,90 +908,91 @@ button, input, select, textarea {
   height: auto;
 }
 
-.res-guide-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fcf8f9 100%);
-  border: 1.5px solid #e6d4da;
-  border-top: 4px solid var(--crimson);
-  padding: 36px 30px;
-  border-radius: 6px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-}
-
-.res-guide-card.compact {
-  padding: 28px 30px;
+.res-guide-card-html {
+  background: #faf9f8;
+  padding: 46px 34px 42px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.res-guide-logo img {
-  width: 175px;
+.res-guide-card-html.subpage-guide {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 44px 30px 40px;
+}
+
+.res-guide-logo {
+  width: 210px;
+  max-width: 65%;
+  height: auto;
   margin-bottom: 18px;
 }
 
-.res-guide-eyebrow {
-  display: inline-block;
-  font-family: "Montserrat", sans-serif;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: var(--crimson);
-  margin-bottom: 8px;
+.res-guide-heading {
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 900;
+  color: #0b193d;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
 }
 
-.res-guide-title {
-  font-size: 27px;
-  font-weight: 800;
-  color: var(--text-main);
-  letter-spacing: -0.03em;
-  margin-bottom: 14px;
-  line-height: 1.3;
+.res-guide-divider {
+  width: 100%;
+  max-width: 460px;
+  height: 2px;
+  background: linear-gradient(90deg, #0b193d 0%, #0b193d 38%, #c30028 38%, #c30028 62%, #0b193d 62%, #0b193d 100%);
+  margin: 20px auto 28px;
 }
 
-.res-guide-lead {
-  font-size: 15.5px;
-  color: #333;
-  line-height: 1.65;
-  padding: 14px 16px;
-  background: #fff3f6;
-  border-left: 3.5px solid var(--crimson);
-  border-radius: 4px;
-  margin-bottom: 20px;
-}
-
-.res-guide-card.compact .res-guide-lead {
-  border-left: none;
-  border: 1px solid #f0c9d4;
-}
-
-.res-guide-lead strong {
-  color: var(--crimson);
-  font-weight: 800;
-}
-
-.res-guide-points {
+.res-guide-lines {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  text-align: left;
-}
-
-.res-guide-points li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 14px;
-  color: #444;
+  gap: 15px;
+  max-width: 500px;
+  font-size: 16.5px;
   line-height: 1.55;
+  color: #222222;
+  letter-spacing: -0.03em;
 }
 
-.res-guide-points li span {
-  color: var(--crimson);
-  font-weight: 900;
-  flex-shrink: 0;
-}
-
-.res-guide-points li strong {
-  color: #111;
+.res-guide-lines strong {
   font-weight: 800;
+  color: #111111;
+}
+
+.res-guide-lines .res-guide-highlight {
+  color: #0b193d;
+  font-weight: 800;
+  background: #fff3f6;
+  border: 1px solid #f2cad5;
+  border-radius: 8px;
+  padding: 12px 16px;
+  line-height: 1.5;
+}
+
+.res-guide-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  height: 56px;
+  margin-top: 28px;
+  padding: 0 36px;
+  background: #8b0037;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), 0 6px 16px rgba(139, 0, 55, 0.25);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.res-guide-pill-btn:hover {
+  background: var(--crimson);
+  transform: translateY(-1px);
 }
 
 .res-info-action-bar {
@@ -2423,6 +2424,15 @@ button, input, select, textarea {
   .new-premium-section,
   .main-contact-section {
     padding: 44px 0;
+  }
+
+  .res-guide-card-html,
+  .res-guide-card-html.subpage-guide {
+    padding: 32px 18px 30px;
+  }
+
+  .res-guide-lines {
+    font-size: 14.5px;
   }
 
   .subpage-hero {
