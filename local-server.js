@@ -26,6 +26,7 @@ if (fs.existsSync(envPath)) {
 const PORT = process.env.PORT || 3000;
 const registerHandler = require('./api/register.js');
 const customersHandler = require('./api/customers.js');
+const renderHandler = require('./api/render.js');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -103,8 +104,20 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // 2. SPA 라우트 및 정적 파일 서비스
-  const targetRelPath = SPA_ROUTES.has(pathname) ? 'index.html' : pathname;
+  if (pathname === '/api/render') {
+    await renderHandler(req, res);
+    return;
+  }
+
+  // 2. SPA 서브페이지 라우트 (서버사이드 메타태그 주입)
+  if (SPA_ROUTES.has(pathname) && pathname !== '/') {
+    req.query = { route: pathname };
+    await renderHandler(req, res);
+    return;
+  }
+
+  // 3. 정적 파일 서비스
+  const targetRelPath = pathname === '/' ? 'index.html' : pathname;
   let filePath = path.join(__dirname, targetRelPath);
 
   if (!filePath.startsWith(__dirname)) {

@@ -1,9 +1,32 @@
 {
   "version": 2,
+  "functions": {
+    "api/render.js": {
+      "includeFiles": "index.html"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.munsuro-vista-park.co.kr"
+        }
+      ],
+      "destination": "https://munsuro-vista-park.co.kr/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/legacy-mgm-template/:path*",
+      "destination": "https://munsuro-vista-park.co.kr/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!api/|images/|css/|js/|sitemap\\.xml|robots\\.txt|naver).*)",
-      "destination": "/index.html"
+      "source": "/((?!api/|images/|css/|js/|sitemap\\.xml|robots\\.txt|rss\\.xml|naver).+)",
+      "destination": "/api/render?route=$1"
     }
   ],
   "headers": [
@@ -16,9 +39,40 @@
       ]
     },
     {
+      "source": "/rss.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
       "source": "/images/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, immutable" }
+      ]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/legacy-mgm-template/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
   ]

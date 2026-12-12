@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /legacy-mgm-template/
+
+User-agent: Yeti
+Allow: /
+Disallow: /api/
+Disallow: /legacy-mgm-template/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /legacy-mgm-template/
+
+User-agent: Daumoa
+Allow: /
+Disallow: /api/
+Disallow: /legacy-mgm-template/
 
 Sitemap: https://munsuro-vista-park.co.kr/sitemap.xml

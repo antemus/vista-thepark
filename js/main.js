@@ -239,7 +239,10 @@ function handleRouteRender(rawPath, scrollToTop) {
     if (homeView) homeView.style.display = "block";
     if (subpageView) subpageView.style.display = "none";
     if (popupContainer) checkPopupContainerVisibility();
-    document.title = "문수로 비스타 더파크 분양 | 방문예약 1866-4660";
+    const homeTitle = "문수로 비스타 더파크 분양 | 방문예약 1866-4660";
+    const homeDesc = "울산 남구 무거동 문수로 비스타 더파크 분양안내. 선착순 동호지정, 평면도, 견본주택 방문예약 1866-4660";
+    document.title = homeTitle;
+    updatePageSeoTags("https://munsuro-vista-park.co.kr/", homeTitle, homeDesc);
     updateGnbActiveState(null);
     if (scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
     return;
@@ -251,7 +254,10 @@ function handleRouteRender(rawPath, scrollToTop) {
   if (popupContainer) popupContainer.style.display = "none";
 
   const { group, item } = found;
-  document.title = `문수로 비스타 더파크 ${item.title}${item.tabLabel ? " " + item.tabLabel : ""} | 대표번호 1866-4660`;
+  const subTitleFull = `문수로 비스타 더파크 ${item.title}${item.tabLabel ? " " + item.tabLabel : ""} | 대표번호 1866-4660`;
+  const subDesc = item.subTitle || "울산 남구 무거동 문수로 비스타 더파크 분양안내. 선착순 동호지정, 평면도, 견본주택 방문예약 1866-4660";
+  document.title = subTitleFull;
+  updatePageSeoTags(`https://munsuro-vista-park.co.kr${pathname}`, subTitleFull, subDesc);
   updateGnbActiveState(group.defaultPath);
 
   // 상단 배너 텍스트
@@ -422,6 +428,23 @@ function updateGnbActiveState(groupDefaultPath) {
     const href = link.getAttribute("href");
     link.classList.toggle("active", Boolean(groupDefaultPath && href === groupDefaultPath));
   });
+}
+
+function updatePageSeoTags(canonicalUrl, title, description) {
+  const canonicalEl = document.querySelector('link[rel="canonical"]');
+  if (canonicalEl) canonicalEl.setAttribute("href", canonicalUrl);
+
+  const descEl = document.querySelector('meta[name="description"]');
+  if (descEl && description) descEl.setAttribute("content", description);
+
+  const ogUrlEl = document.querySelector('meta[property="og:url"]');
+  if (ogUrlEl) ogUrlEl.setAttribute("content", canonicalUrl);
+
+  const ogTitleEl = document.querySelector('meta[property="og:title"]');
+  if (ogTitleEl && title) ogTitleEl.setAttribute("content", title);
+
+  const ogDescEl = document.querySelector('meta[property="og:description"]');
+  if (ogDescEl && description) ogDescEl.setAttribute("content", description);
 }
 
 /* =========================================================
